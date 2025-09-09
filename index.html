@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adjektivhistorie</title>
+    <style>
+        section{
+            margin: 10px;
+        }
+        button{
+            margin: 5px;
+            border: none;
+            border-radius: 1em;
+            background-color: rgb(77, 193, 193);
+            padding: 15px;
+        }
+    </style>
+</head>
+<body>
+    <section id="storySection"></section>
+    <script>
+        //Model
+        let color = "____";
+        let animal = "____";
+        let size = "____";
+        let house = "____";
+
+        //View
+        drawView()
+        function drawView(){
+            document.getElementById('storySection').innerHTML = /*HTML*/`
+                <div>Once upon a time, there lived a ${color} ${animal} in a ${size} ${house}. The End.</div>
+                <br>
+                <button onclick="addColor(this)">Red</button>
+                <button onclick="addColor(this)">Green</button>
+                <br>
+                <button onclick="addAnimal(this)">Cat</button>
+                <button onclick="addAnimal(this)">Dog</button>
+                <br>
+                <button onclick="addSize(this)">Small</button>
+                <button onclick="addSize(this)">Big</button>
+                <br>
+                <button onclick="addHouse(this)">Shell</button>
+                <button onclick="addHouse(this)">Shoe</button>
+            `
+        }
+        //Controller
+        function addColor(colorInput){
+            color = colorInput.innerHTML;
+            drawView()
+        }
+        function addAnimal(animalInput){
+            animal = animalInput.innerHTML;
+            drawView()
+        }
+        function addSize(sizeInput){
+            size = sizeInput.innerHTML;
+            drawView()
+        }
+        function addHouse(houseInput){
+            house = houseInput.innerHTML;
+            drawView()
+        }
+    </script>
+</body>
+</html>
